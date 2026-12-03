@@ -20,122 +20,123 @@ class Gears {
   }
 
   constructor() {
-      this.app = null;
-      this.meshes = [];
-      this.grid = null;
-      this.thickLine = null;
-      this.raycastingEnabled = false;
-      this._userHoverEnabled = false;
-      this.intersected = null;
-      this.loadedModel = null;
-      this.isShiftDown = false;
-      this.paintedObjectsThisStroke = new Set();
-      this._accuDrawSlice = null;
-      this._cadToolsLoaded = false;
-      this._activeCadTool = 'orbit';
-      this._accuDrawUiVisible = false;
-      this.buildInto = this.buildIntoInstance.bind(this);
+        this.app = null;
+        this.meshes = [];
+        this.grid = null;
+        this.thickLine = null;
+        this.raycastingEnabled = false;
+        this._userHoverEnabled = false;
+        this.intersected = null;
+        this.loadedModel = null;
+        this.isShiftDown = false;
+        this.paintedObjectsThisStroke = new Set();
+        this._accuDrawSlice = null;
+        this._cadToolsLoaded = false;
+        this._activeCadTool = 'orbit';
+        this._accuDrawUiVisible = false;
+        this.buildInto = this.buildIntoInstance.bind(this);
 
-      this.gearParams = {
-        pinionTeeth: 11,
-        ringTeeth: 34,
-        offset: 0.42,
-        shaftAngleDeg: 90,
-        pressureAngleDeg: 23,
-        profileShift: 0.30
-      };
+        this.gearParams = {
+          pinionTeeth: 11,
+          ringTeeth: 34,
+          offset: 0.42,
+          shaftAngleDeg: 90,
+          pressureAngleDeg: 23,
+          profileShift: 0.30
+        };
 
-      this.showBodies = true;
-      this.showJig = false;
-      this.renderMode = 'machined';
-      this.envMode = 'venice';
-      this.showEnvBackdrop = false;
-      this.showDiffWireframe = false;
-      this.showCarWireframe = false;
-      this.showAxesOverlay = false;
-      this.showNormalsOverlay = false;
-      this.carAsset = null;
+        this.showBodies = true;
+        this.showJig = true;
+        this.renderMode = 'machined';
+        this.envMode = 'venice';
+        this.showEnvBackdrop = false;
+        this.showDiffWireframe = false;
+        this.showCarWireframe = false;
+        this.showAxesOverlay = false;
+        this.showNormalsOverlay = false;
+        this.carAsset = null;
 
-      this.clickPivotMode = false;
-      this._pivotMarker = null;
-      this._pivotMarkerTimer = 0;
-      this._camAnim = null;
-      this.recordedCameraPresets = this._loadRecordedPresets();
+        this.clickPivotMode = false;
+        this._pivotMarker = null;
+        this._pivotMarkerTimer = 0;
+        this._camAnim = null;
+        this.recordedCameraPresets = this._loadRecordedPresets();
 
-      this.matSettings = {
-        preset: 'steel_bronze',
-        ringColor: '#cbd5e1',
-        pinionColor: '#d9a85c',
-        metalness: 0.88,
-        roughness: 0.20,
-        envIntensity: 1.25
-      };
+        this.matSettings = {
+          preset: 'steel_bronze',
+          ringColor: '#cbd5e1',
+          pinionColor: '#d9a85c',
+          metalness: 0.88,
+          roughness: 0.20,
+          envIntensity: 1.25
+        };
 
-      this.rootGroup = null;
-      this.jigController = null;
-      this.pinionMountGroup = null;
-      this.pinionGroup = null;
-      this.ringGearGroup = null;
-      this.ringStaticGroup = null;
-      this.ringCarrierCageGroup = null;
-      this.pinionCageGroup = null;
-      this.debugOverlayGroup = null;
-      this.diffWireGroup = null;
-      this.carWireGroup = null;
-      this.carWheelL = null;
-      this.carWheelR = null;
-      this.carDriveshaft = null;
+        this.rootGroup = null;
+        this.jigController = null;
+        this.pinionMountGroup = null;
+        this.pinionGroup = null;
+        this.ringGearGroup = null;
+        this.ringStaticGroup = null;
+        this.ringCarrierCageGroup = null;
+        this.pinionCageGroup = null;
+        this.debugOverlayGroup = null;
+        this.diffWireGroup = null;
+        this.carWireGroup = null;
+        this.carWheelL = null;
+        this.carWheelR = null;
+        this.carDriveshaft = null;
 
-      this.pinionToothGeometry = null;
-      this.ringToothGeometry = null;
-      this.ringIsoGeometry = null;
-      this.pinionIsoGeometry = null;
-      this.ringDiagGeometry = null;
-      this.pinionDiagGeometry = null;
-      this.ringNormalNeedles = null;
-      this.pinionNormalNeedles = null;
-      this.pinionBodyGeometry = null;
-      this.ringBodyGeometry = null;
-      this.ringBodyWireGeometry = null;
-      this.pinionBodyWireGeometry = null;
+        this.pinionToothGeometry = null;
+        this.ringToothGeometry = null;
+        this.ringIsoGeometry = null;
+        this.pinionIsoGeometry = null;
+        this.ringDiagGeometry = null;
+        this.pinionDiagGeometry = null;
+        this.ringNormalNeedles = null;
+        this.pinionNormalNeedles = null;
+        this.pinionBodyGeometry = null;
+        this.ringBodyGeometry = null;
+        this.ringBodyWireGeometry = null;
+        this.pinionBodyWireGeometry = null;
 
-      this.pinionMaterial = null;
-      this.ringMaterial = null;
-      this.diagPatchMaterial = null;
-      this.ringToothMeshes = [];
-      this.pinionToothMeshes = [];
-      this._isoToothNodes = [];
-      this._isoBodyNodes = [];
-      this._normalNodes = [];
-      this._bodyMeshMaterials = [];
+        this.pinionMaterial = null;
+        this.ringMaterial = null;
+        this.diagPatchMaterial = null;
+        this.ringToothMeshes = [];
+        this.pinionToothMeshes = [];
+        this._isoToothNodes = [];
+        this._isoBodyNodes = [];
+        this._normalNodes = [];
+        this._bodyMeshMaterials = [];
 
-      this._bodyNodes = [];
-      this._bodyGeomDisposables = [];
-      this._bodyMatDisposables = [];
-      this._carDisposables = [];
+        this._bodyNodes = [];
+        this._bodyGeomDisposables = [];
+        this._bodyMatDisposables = [];
+        this._carDisposables = [];
 
-      this._studioEnvRT = null;
-      this._studioEnvMap = null;
-      this._zebraEnvRT = null;
-      this._zebraEnvMap = null;
-      this._veniceEnvMap = null;
-      this._veniceRequested = false;
-      this._machinedBumpMap = null;
-      this._machinedRoughMap = null;
+        this._studioEnvRT = null;
+        this._studioEnvMap = null;
+        this._zebraEnvRT = null;
+        this._zebraEnvMap = null;
+        this._veniceEnvMap = null;
+        this._veniceRequested = false;
+        this._machinedBumpMap = null;
+        this._machinedRoughMap = null;
 
-      this.pinionTeeth = 11;
-      this.ringTeeth = 34;
-      this.gearAngle = 0;
-      this.angularSpeed = 0.35;
-      this.isPaused = false;
-      this._lastTime = 0;
-      this._hypoidLights = [];
-      this._hudPanel = null;
-      this._telemetryEl = null;
-      this._meshFocus = { x: 0.53, y: -0.35, z: 1.32 };
-      this._lastPairData = null;
-      this._rebuildTimer = null;
-    }
+        this.pinionTeeth = 11;
+        this.ringTeeth = 34;
+        this.gearAngle = 0;
+        this.angularSpeed = 0.35;
+        this.isPaused = false;
+        this.reverseDirection = false;
+        this._lastTime = 0;
+        this._hypoidLights = [];
+        this._hudPanel = null;
+        this._telemetryEl = null;
+        this._meshFocus = { x: 0.53, y: -0.35, z: 1.32 };
+        this._lastPairData = null;
+        this._rebuildTimer = null;
+      }
   _buildPrimitives() {
         const THREE = this.app.THREE;
         const scene = this.app.scene;
@@ -1137,135 +1138,144 @@ class Gears {
     }
 
   _rebuildGears() {
-      const container = this._getContainer();
-      if (!this.app || !container) return;
-      const THREE = this.app.THREE;
+        const container = this._getContainer();
+        if (!this.app || !container) return;
+        const THREE = this.app.THREE;
 
-      this._disposeGearObjects();
+        this._disposeGearObjects();
 
-      const pair = HypoidGearGenerator.generatePair(THREE, this.gearParams);
-      this._lastPairData = pair;
-      this.pinionTeeth = pair.pinionTeeth;
-      this.ringTeeth = pair.ringTeeth;
-      this.pinionToothGeometry = pair.pinionToothGeometry;
-      this.ringToothGeometry = pair.ringToothGeometry;
-      this.ringIsoGeometry = pair.ringIsoGeometry;
-      this.pinionIsoGeometry = pair.pinionIsoGeometry;
-      this.ringDiagGeometry = pair.ringDiagGeometry;
-      this.pinionDiagGeometry = pair.pinionDiagGeometry;
-      this.ringNormalNeedles = pair.ringNormalNeedles;
-      this.pinionNormalNeedles = pair.pinionNormalNeedles;
-      this.pinionBodyGeometry = pair.pinionBodyGeometry;
-      this.ringBodyGeometry = pair.ringBodyGeometry;
-      this.ringBodyWireGeometry = pair.ringBodyWireGeometry;
-      this.pinionBodyWireGeometry = pair.pinionBodyWireGeometry;
-      this._meshFocus = pair.meshFocus;
+        const pair = HypoidGearGenerator.generatePair(THREE, this.gearParams);
+        this._lastPairData = pair;
+        this.pinionTeeth = pair.pinionTeeth;
+        this.ringTeeth = pair.ringTeeth;
+        this.pinionToothGeometry = pair.pinionToothGeometry;
+        this.ringToothGeometry = pair.ringToothGeometry;
+        this.ringIsoGeometry = pair.ringIsoGeometry;
+        this.pinionIsoGeometry = pair.pinionIsoGeometry;
+        this.ringDiagGeometry = pair.ringDiagGeometry;
+        this.pinionDiagGeometry = pair.pinionDiagGeometry;
+        this.ringNormalNeedles = pair.ringNormalNeedles;
+        this.pinionNormalNeedles = pair.pinionNormalNeedles;
+        this.pinionBodyGeometry = pair.pinionBodyGeometry;
+        this.ringBodyGeometry = pair.ringBodyGeometry;
+        this.ringBodyWireGeometry = pair.ringBodyWireGeometry;
+        this.pinionBodyWireGeometry = pair.pinionBodyWireGeometry;
+        this._meshFocus = pair.meshFocus;
 
-      if (!this.ringMaterial) {
-        this.ringMaterial = new THREE.MeshPhysicalMaterial({ color: this.matSettings.ringColor, metalness: 0.88, roughness: 0.20 });
-      }
-      if (!this.pinionMaterial) {
-        this.pinionMaterial = new THREE.MeshPhysicalMaterial({ color: this.matSettings.pinionColor, metalness: 0.88, roughness: 0.20 });
-      }
-      if (!this.diagPatchMaterial) {
-        this.diagPatchMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.36 });
-      }
-
-      const isoRingMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
-      const isoPinMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.82 });
-      const normMat = new THREE.LineBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.90 });
-      this._bodyMatDisposables.push(isoRingMat, isoPinMat, normMat);
-
-      this.ringGearGroup = new THREE.Group();
-      for (let k = 0; k < this.ringTeeth; k++) {
-        const ang = (k * 2 * Math.PI) / this.ringTeeth;
-        const tooth = new THREE.Mesh(this.ringToothGeometry, this.ringMaterial);
-        tooth.rotation.x = ang;
-        this.ringGearGroup.add(tooth);
-        this.meshes.push(tooth);
-        this.ringToothMeshes.push(tooth);
-
-        const iso = new THREE.LineSegments(this.ringIsoGeometry, isoRingMat);
-        iso.rotation.x = ang;
-        iso.visible = false;
-        this.ringGearGroup.add(iso);
-        this._isoToothNodes.push(iso);
-
-        if (k === 0 && this.ringNormalNeedles) {
-          const nn = new THREE.LineSegments(this.ringNormalNeedles, normMat);
-          nn.visible = this.showNormalsOverlay;
-          this.ringGearGroup.add(nn);
-          this._normalNodes.push(nn);
+        if (!this.ringMaterial) {
+          this.ringMaterial = new THREE.MeshPhysicalMaterial({ color: this.matSettings.ringColor, metalness: 0.88, roughness: 0.20 });
         }
-      }
-      this.ringGearGroup.rotation.x = this.gearAngle;
-      container.add(this.ringGearGroup);
-
-      this.pinionMountGroup = new THREE.Group();
-      this.pinionMountGroup.position.set(0, -pair.offset, 0);
-      const { wP, yAxis, uP } = pair.pinionBasis;
-      const basisMat = new THREE.Matrix4().makeBasis(
-        new THREE.Vector3(wP.x, wP.y, wP.z),
-        new THREE.Vector3(yAxis.x, yAxis.y, yAxis.z),
-        new THREE.Vector3(uP.x, uP.y, uP.z)
-      );
-      this.pinionMountGroup.quaternion.setFromRotationMatrix(basisMat);
-
-      this.pinionGroup = new THREE.Group();
-      for (let k = 0; k < this.pinionTeeth; k++) {
-        const ang = (k * 2 * Math.PI) / this.pinionTeeth;
-        const tooth = new THREE.Mesh(this.pinionToothGeometry, this.pinionMaterial);
-        tooth.rotation.z = ang;
-        this.pinionGroup.add(tooth);
-        this.meshes.push(tooth);
-        this.pinionToothMeshes.push(tooth);
-
-        const iso = new THREE.LineSegments(this.pinionIsoGeometry, isoPinMat);
-        iso.rotation.z = ang;
-        iso.visible = false;
-        this.pinionGroup.add(iso);
-        this._isoToothNodes.push(iso);
-
-        if (k === 0 && this.pinionNormalNeedles) {
-          const nn = new THREE.LineSegments(this.pinionNormalNeedles, normMat);
-          nn.visible = this.showNormalsOverlay;
-          this.pinionGroup.add(nn);
-          this._normalNodes.push(nn);
+        if (!this.pinionMaterial) {
+          this.pinionMaterial = new THREE.MeshPhysicalMaterial({ color: this.matSettings.pinionColor, metalness: 0.88, roughness: 0.20 });
         }
-      }
-      const pinionAngle = -(this.ringTeeth / this.pinionTeeth) * this.gearAngle;
-      this.pinionGroup.rotation.z = pinionAngle;
-      this.pinionMountGroup.add(this.pinionGroup);
-      container.add(this.pinionMountGroup);
+        if (!this.diagPatchMaterial) {
+          this.diagPatchMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.36 });
+        }
 
-      this._buildDifferentialBodies(THREE, pair);
-      this._buildDebugOverlays(THREE, pair);
-      this._buildCarWireframe(THREE, pair);
+        const isoRingMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+        const isoPinMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.82 });
+        const normMat = new THREE.LineBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.90 });
+        this._bodyMatDisposables.push(isoRingMat, isoPinMat, normMat);
 
-      if (typeof GearsTestJig !== 'undefined') {
-        this.jigController = new GearsTestJig(THREE, pair, { angularSpeed: this.angularSpeed });
-        this.jigController.setVisible(this.showJig);
-        container.add(this.jigController.group);
-      }
+        this.ringGearGroup = new THREE.Group();
+        for (let k = 0; k < this.ringTeeth; k++) {
+          const ang = (k * 2 * Math.PI) / this.ringTeeth;
+          const tooth = new THREE.Mesh(this.ringToothGeometry, this.ringMaterial);
+          tooth.rotation.x = ang;
+          this.ringGearGroup.add(tooth);
+          this.meshes.push(tooth);
+          this.ringToothMeshes.push(tooth);
 
-      if (this.carAsset) {
-        this.carAsset.setRevealCenter(
-          pair.meshFocus.x * 0.45,
-          -pair.offset * 0.45,
-          pair.meshFocus.z * 0.25
+          const iso = new THREE.LineSegments(this.ringIsoGeometry, isoRingMat);
+          iso.rotation.x = ang;
+          iso.visible = false;
+          this.ringGearGroup.add(iso);
+          this._isoToothNodes.push(iso);
+
+          if (k === 0 && this.ringNormalNeedles) {
+            const nn = new THREE.LineSegments(this.ringNormalNeedles, normMat);
+            nn.visible = this.showNormalsOverlay;
+            this.ringGearGroup.add(nn);
+            this._normalNodes.push(nn);
+          }
+        }
+        this.ringGearGroup.rotation.x = this.gearAngle;
+        container.add(this.ringGearGroup);
+
+        this.pinionMountGroup = new THREE.Group();
+        this.pinionMountGroup.position.set(0, -pair.offset, 0);
+        const { wP, yAxis, uP } = pair.pinionBasis;
+        const basisMat = new THREE.Matrix4().makeBasis(
+          new THREE.Vector3(wP.x, wP.y, wP.z),
+          new THREE.Vector3(yAxis.x, yAxis.y, yAxis.z),
+          new THREE.Vector3(uP.x, uP.y, uP.z)
         );
-        this.carAsset.setFallbackMovieGroup(this.carWireGroup);
+        this.pinionMountGroup.quaternion.setFromRotationMatrix(basisMat);
+
+        this.pinionGroup = new THREE.Group();
+        for (let k = 0; k < this.pinionTeeth; k++) {
+          const ang = (k * 2 * Math.PI) / this.pinionTeeth;
+          const tooth = new THREE.Mesh(this.pinionToothGeometry, this.pinionMaterial);
+          tooth.rotation.z = ang;
+          this.pinionGroup.add(tooth);
+          this.meshes.push(tooth);
+          this.pinionToothMeshes.push(tooth);
+
+          const iso = new THREE.LineSegments(this.pinionIsoGeometry, isoPinMat);
+          iso.rotation.z = ang;
+          iso.visible = false;
+          this.pinionGroup.add(iso);
+          this._isoToothNodes.push(iso);
+
+          if (k === 0 && this.pinionNormalNeedles) {
+            const nn = new THREE.LineSegments(this.pinionNormalNeedles, normMat);
+            nn.visible = this.showNormalsOverlay;
+            this.pinionGroup.add(nn);
+            this._normalNodes.push(nn);
+          }
+        }
+        const pinionAngle = -(this.ringTeeth / this.pinionTeeth) * this.gearAngle;
+        this.pinionGroup.rotation.z = pinionAngle;
+        this.pinionMountGroup.add(this.pinionGroup);
+        container.add(this.pinionMountGroup);
+
+        this._buildDifferentialBodies(THREE, pair);
+        this._buildDebugOverlays(THREE, pair);
+        this._buildCarWireframe(THREE, pair);
+
+        if (typeof GearsTestJig !== 'undefined') {
+          this.jigController = new GearsTestJig(THREE, pair, {
+            angularSpeed: this.angularSpeed,
+            omitBaseBoard: Boolean(this._omitJigBaseBoard)
+          });
+          this.jigController.setVisible(this.showJig);
+          container.add(this.jigController.group);
+        }
+
+        if (this.carAsset) {
+          this.carAsset.setRevealCenter(
+            pair.meshFocus.x * 0.45,
+            -pair.offset * 0.45,
+            pair.meshFocus.z * 0.25
+          );
+          this.carAsset.setFallbackMovieGroup(this.carWireGroup);
+        }
+
+        if (this.ringCarrierCageGroup) this.ringCarrierCageGroup.rotation.z = 0.5 * this.gearAngle;
+        if (this.pinionCageGroup) this.pinionCageGroup.rotation.z = 0.5 * pinionAngle;
+        if (this.carWheelL) this.carWheelL.rotation.x = this.gearAngle;
+        if (this.carWheelR) this.carWheelR.rotation.x = this.gearAngle;
+        if (this.carDriveshaft) this.carDriveshaft.rotation.z = pinionAngle;
+
+        this._applyMaterialStyle();
+        this._updateTelemetry();
+
+        if (typeof this._onRebuildCallback === 'function') {
+          try {
+            this._onRebuildCallback({ bounds: this.jigController?.bounds || null, pair });
+          } catch (e) {}
+        }
       }
-
-      if (this.ringCarrierCageGroup) this.ringCarrierCageGroup.rotation.z = 0.5 * this.gearAngle;
-      if (this.pinionCageGroup) this.pinionCageGroup.rotation.z = 0.5 * pinionAngle;
-      if (this.carWheelL) this.carWheelL.rotation.x = this.gearAngle;
-      if (this.carWheelR) this.carWheelR.rotation.x = this.gearAngle;
-      if (this.carDriveshaft) this.carDriveshaft.rotation.z = pinionAngle;
-
-      this._applyMaterialStyle();
-      this._updateTelemetry();
-    }
   _createTaperedRollerBearing(THREE, opts) {
       const { rIn, rOut, width, numRollers, coneAngleDeg, mats } = opts;
       const coneAng = (coneAngleDeg * Math.PI) / 180;
@@ -2058,49 +2068,60 @@ class Gears {
     }
 
   static buildInto(THREE, parentObj, opts = {}) {
-      const g = new Gears();
-      if (opts.gearParams) Object.assign(g.gearParams, opts.gearParams);
-      if (opts.showBodies !== undefined) g.showBodies = Boolean(opts.showBodies);
-      if (opts.showJig !== undefined) g.showJig = Boolean(opts.showJig);
-      if (opts.renderMode) g.renderMode = opts.renderMode;
-      if (opts.angularSpeed !== undefined) g.angularSpeed = opts.angularSpeed;
-      return g.buildIntoInstance(THREE, parentObj, opts);
-    }
+        const g = new Gears();
+        if (opts.gearParams) Object.assign(g.gearParams, opts.gearParams);
+        if (opts.showBodies !== undefined) g.showBodies = Boolean(opts.showBodies);
+        g.showJig = opts.showJig !== undefined ? Boolean(opts.showJig) : true;
+        if (opts.renderMode) g.renderMode = opts.renderMode;
+        if (opts.angularSpeed !== undefined) g.angularSpeed = opts.angularSpeed;
+        return g.buildIntoInstance(THREE, parentObj, opts);
+      }
 
   buildIntoInstance(THREE, parentObj, opts = {}) {
-      const group = new THREE.Group();
-      group.name = 'GearsRoot';
-      if (opts.scale !== undefined) group.scale.setScalar(opts.scale);
-      if (parentObj && group.parent !== parentObj) {
-        parentObj.add(group);
-      }
-      let hasEnv = Boolean(opts.app?.environment);
-      if (!hasEnv && parentObj) {
-        let cur = parentObj;
-        while (cur) {
-          if (cur.isScene && cur.environment) { hasEnv = true; break; }
-          cur = cur.parent;
+          const group = new THREE.Group();
+          group.name = 'GearsRoot';
+          if (opts.scale !== undefined) group.scale.setScalar(opts.scale);
+          if (parentObj && group.parent !== parentObj) {
+            parentObj.add(group);
+          }
+          this._isEmbedded = true;
+          this._omitJigBaseBoard = opts.omitBaseBoard !== undefined ? Boolean(opts.omitBaseBoard) : true;
+          this._onRebuildCallback = typeof opts.onRebuild === 'function' ? opts.onRebuild : null;
+
+          this.rootGroup = group;
+          this.app = opts.app || { THREE, scene: group };
+          if (!this.app.renderer && globalThis.threeApp?.renderer) {
+            this.app = { ...this.app, renderer: globalThis.threeApp.renderer };
+          }
+          if (this.app?.renderer && !this._studioEnvMap) {
+            this._buildStudioEnvironments();
+          }
+
+          let hasEnv = Boolean(opts.app?.environment || this._studioEnvMap);
+          if (!hasEnv && parentObj) {
+            let cur = parentObj;
+            while (cur) {
+              if (cur.isScene && cur.environment) { hasEnv = true; break; }
+              cur = cur.parent;
+            }
+          }
+          if (!hasEnv) {
+            this.matSettings.metalness = 0.55;
+            this.matSettings.roughness = 0.28;
+          }
+          if (opts.showJig !== undefined) this.showJig = Boolean(opts.showJig);
+          group.userData.gearsInstance = this;
+          this._createMachinedMetalMaps(THREE);
+          try {
+            this._rebuildGears();
+          } catch (err) {
+            console.error('[Gears.buildIntoInstance] rebuild error:', err);
+            const showIso = this.renderMode === 'isomesh' || this.renderMode === 'xray';
+            if (Array.isArray(this._isoBodyNodes)) this._isoBodyNodes.forEach((n) => { if (n) n.visible = showIso; });
+            if (Array.isArray(this._isoToothNodes)) this._isoToothNodes.forEach((n) => { if (n) n.visible = showIso; });
+          }
+          return group;
         }
-      }
-      if (!hasEnv) {
-        this.matSettings.metalness = 0.55;
-        this.matSettings.roughness = 0.28;
-      }
-      if (opts.showJig !== undefined) this.showJig = Boolean(opts.showJig);
-      this.rootGroup = group;
-      this.app = opts.app || { THREE, scene: group };
-      group.userData.gearsInstance = this;
-      this._createMachinedMetalMaps(THREE);
-      try {
-        this._rebuildGears();
-      } catch (err) {
-        console.error('[Gears.buildIntoInstance] rebuild error:', err);
-        const showIso = this.renderMode === 'isomesh' || this.renderMode === 'xray';
-        if (Array.isArray(this._isoBodyNodes)) this._isoBodyNodes.forEach((n) => { if (n) n.visible = showIso; });
-        if (Array.isArray(this._isoToothNodes)) this._isoToothNodes.forEach((n) => { if (n) n.visible = showIso; });
-      }
-      return group;
-    }
   stepAnimation(dt = 0.016) {
       const spd = this.reverseDirection ? -Math.abs(this.angularSpeed) : this.angularSpeed;
       if (this.isPaused || Math.abs(spd) <= 0.0001 || !this.ringGearGroup || !this.pinionGroup) return;
@@ -2389,13 +2410,48 @@ class Gears {
       this.reverseDirection = Boolean(reverse);
     }
 
-  updateGearParams(params = {}) {
-      Object.assign(this.gearParams, params);
-      this._rebuildGears();
-      if (this.jigController) {
-        this.jigController.setSpeed(this.isPaused ? 0 : Math.abs(this.angularSpeed));
+  updateGearParams(params = {}, opts = {}) {
+        Object.assign(this.gearParams, params);
+        const doRebuild = () => {
+          this._rebuildTimer = null;
+          this._rebuildGears();
+          if (this.jigController) {
+            this.jigController.setSpeed(this.isPaused ? 0 : Math.abs(this.angularSpeed));
+          }
+        };
+        if (opts.debounceMs && opts.debounceMs > 0) {
+          if (this._rebuildTimer) clearTimeout(this._rebuildTimer);
+          this._rebuildTimer = setTimeout(doRebuild, opts.debounceMs);
+        } else {
+          if (this._rebuildTimer) {
+            clearTimeout(this._rebuildTimer);
+            this._rebuildTimer = null;
+          }
+          doRebuild();
+        }
       }
-    }
+  setMaterialSettings(settings = {}) {
+        Object.assign(this.matSettings, settings);
+        this._applyMaterialStyle();
+      }
+
+  setMaterialPreset(presetKey) {
+        const presets = {
+          crimson_steel: { ringColor: '#cbd5e1', pinionColor: '#e11d48', metalness: 0.88, roughness: 0.18 },
+          crimson_gun: { ringColor: '#475569', pinionColor: '#e11d48', metalness: 0.84, roughness: 0.18 },
+          steel_bronze: { ringColor: '#cbd5e1', pinionColor: '#d9a85c', metalness: 0.88, roughness: 0.20 },
+          cobalt_gold: { ringColor: '#3b82f6', pinionColor: '#f59e0b', metalness: 0.90, roughness: 0.16 },
+          titanium_copper: { ringColor: '#94a3b8', pinionColor: '#d97757', metalness: 0.92, roughness: 0.22 },
+          emerald_brass: { ringColor: '#10b981', pinionColor: '#eab308', metalness: 0.86, roughness: 0.18 },
+          cad_clay: { ringColor: '#e2e8f0', pinionColor: '#cbd5e1', metalness: 0.08, roughness: 0.55 }
+        };
+        const p = presets[presetKey];
+        if (!p) return false;
+        this.matSettings.preset = presetKey;
+        Object.assign(this.matSettings, p);
+        this._applyMaterialStyle();
+        return true;
+      }
 }
 
 globalThis.Gears = Gears;
