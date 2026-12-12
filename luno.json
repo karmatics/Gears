@@ -10,8 +10,6 @@
     "method": "run"
   },
   "main": [
-    "ModelLoader.js",
-    "Simple3dShapes.js",
     "BezierSurface.js",
     "HypoidGearGenerator.js",
     "GearsTestJig.js",
@@ -32,12 +30,25 @@
   "library": [
     "DomBasics.js",
     "UITools.js",
-    "ThreeJSLoader.js"
+    "ThreeJSLoader.js",
+    "Simple3dShapes.js",
+    "ModelLoader.js"
   ],
   "styles": [
     "basic3d.css"
   ],
   "visibilitySets": {
+    "gears-integration-light": {
+      "description": "Lean Hypoid Gears integration & parameter API (public surfaces + jig skeleton; zero Library overhead)",
+      "trimMode": "public",
+      "libraryMode": "none",
+      "files": [
+        "Gears/luno.json",
+        "Gears/Gears.js:public",
+        "Gears/HypoidGearGenerator.js:public",
+        "Gears/GearsTestJig.js:skeleton"
+      ]
+    },
     "basic3d-lean": [
       "Gears/luno.json",
       "Gears/BezierSurface.js",
